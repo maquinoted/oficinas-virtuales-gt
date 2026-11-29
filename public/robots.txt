@@ -2,5 +2,6 @@
 User-agent: *
 Allow: /
 
+
 # Indica a los buscadores dónde está tu sitemap (ajusta si tu dominio cambia)
-Sitemap: https://oficinasvirtualesguatemala.com/sitemap-index.xml
+Sitemap: https://www.oficinasvirtualesguatemala.com/sitemap.xml
