@@ -38,3 +38,9 @@ const socialImageURL = new URL(image, 'https://www.oficinasvirtualesguatemala.co
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageURL} />
     <slot name="structured-data" />
+
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
