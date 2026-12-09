@@ -7,7 +7,7 @@ const videoSchema = {
   '@id': siteUrl + '#recorrido-video',
   name: 'Recorrido por oficinas virtuales y salas de reuniones en Guatemala',
   description: 'Recorrido en video por los espacios de oficinas virtuales en Zona Pradera, zona 10, Ciudad de Guatemala.',
-  thumbnailUrl: siteUrl + 'oficinas-virtuales-guatemala.jpg',
+  thumbnailUrl: siteUrl + 'recorrido-oficinas-virtuales-guatemala-poster.jpg',
   uploadDate: '2026-12-09',
   duration: 'PT32S',
   contentUrl: siteUrl + 'recorrido-oficinas-virtuales-guatemala.mp4',
@@ -26,7 +26,7 @@ const videoSchema = {
       <a class="btn" href="https://wa.me/50223010800?text=Hola%2C%20quiero%20conocer%20los%20espacios%20y%20salas">Consultar disponibilidad →</a>
     </div>
     <figure class="walkthrough-figure">
-      <video class="walkthrough-video" controls playsinline preload="none" aria-label="Recorrido en video por las oficinas y salas de reunión en Zona Pradera">
+      <video class="walkthrough-video" controls playsinline preload="none" poster="/recorrido-oficinas-virtuales-guatemala-poster.jpg" aria-label="Recorrido en video por las oficinas y salas de reunión en Zona Pradera">
         <source src="/recorrido-oficinas-virtuales-guatemala.mp4" type="video/mp4" />
         Tu navegador no puede reproducir este video. <a href="/recorrido-oficinas-virtuales-guatemala.mp4">Abrir o descargar el recorrido en video</a>.
       </video>
@@ -34,11 +34,3 @@ const videoSchema = {
     </figure>
   </div>
 </section>
-<style>
-  .walkthrough-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;max-width:1160px;margin:auto}
-  .walkthrough-copy{max-width:560px}
-  .walkthrough-figure{margin:0;max-width:460px;width:100%;justify-self:center}
-  .walkthrough-video{width:100%;height:auto;display:block;border:1px solid var(--b);border-radius:18px;background:var(--n);box-shadow:0 18px 45px #0A1F3822}
-  .walkthrough-figure figcaption{margin-top:8px;color:var(--p);font-size:13px}
-  @media(max-width:900px){.walkthrough-layout{grid-template-columns:1fr}.walkthrough-copy{max-width:700px}.walkthrough-figure{max-width:420px}}
-</style>
