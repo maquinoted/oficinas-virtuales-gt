@@ -6,10 +6,12 @@ interface Props {
   imageAlt?: string;
 }
 
+
 const { title, description, image = '/oficinas-virtuales-guatemala.jpg', imageAlt = 'Oficinas Virtuales Guatemala' } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, 'https://www.oficinasvirtualesguatemala.com').toString();
 const socialImageURL = new URL(image, 'https://www.oficinasvirtualesguatemala.com').toString();
 ---
+
 
 <!doctype html>
 <html lang="es-GT">
@@ -17,7 +19,9 @@ const socialImageURL = new URL(image, 'https://www.oficinasvirtualesguatemala.co
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="theme-color" content="#0A1F38" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon-brand.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon-brand.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
@@ -34,21 +38,3 @@ const socialImageURL = new URL(image, 'https://www.oficinasvirtualesguatemala.co
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageURL} />
     <slot name="structured-data" />
-
-    <script is:inline>
-      function loadGTM() {
-        if (window.gtmLoaded) return;
-        window.gtmLoaded = true;
-        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-        })(window,document,'script','dataLayer','GTM-TKG9SKMT');
-      }
-      ['touchstart', 'scroll', 'mousemove'].forEach(ev => window.addEventListener(ev, loadGTM, {once:true, passive:true}));
-    </script>
-  </head>
-  <body>
-    <slot />
-  </body>
-</html>
