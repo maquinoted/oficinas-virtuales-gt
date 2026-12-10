@@ -32,7 +32,12 @@ const videoSchema = videos.map((video, index) => ({
   <div class="video-gallery">
     {videos.map((video, index) => (
       <article class="video-card">
-        <video controls playsinline preload="none" poster={video.poster} width="1280" height="720" aria-label={video.title}>
+        <button class="video-cover" type="button" aria-label={"Reproducir " + video.title}>
+          <img src={video.poster} alt={video.title} width="1280" height="720" loading="lazy" decoding="async" />
+          <span class="play-icon" aria-hidden="true">▶</span>
+          <span class="cover-label">Reproducir video</span>
+        </button>
+        <video class="video-player" controls playsinline preload="none" width="1280" height="720" aria-label={video.title} hidden>
           <source src={video.src} type="video/mp4" />
           Tu navegador no puede reproducir este video. <a href={video.src}>Abrir el video</a>.
         </video>
@@ -45,6 +50,18 @@ const videoSchema = videos.map((video, index) => ({
   </div>
   <p class="gallery-note">Ubicación: Zona Pradera, Torre 2, oficina 1108, zona 10, Ciudad de Guatemala. Consulta disponibilidad y condiciones de uso por WhatsApp.</p>
 </section>
+<script>
+  document.querySelectorAll<HTMLElement>('.video-card').forEach((card) => {
+    const cover = card.querySelector<HTMLButtonElement>('.video-cover');
+    const player = card.querySelector<HTMLVideoElement>('.video-player');
+    cover?.addEventListener('click', () => {
+      if (!cover || !player) return;
+      cover.hidden = true;
+      player.hidden = false;
+      void player.play().catch(() => { cover.hidden = false; player.hidden = true; });
+    });
+  });
+</script>
 <style>
   .gallery-heading { max-width: 790px; margin: 0 auto 30px; text-align: center; }
   .gallery-heading small { display: inline-block; margin-bottom: 10px; color: var(--t, #008b80); font-size: .75rem; font-weight: 800; letter-spacing: .14em; }
@@ -52,7 +69,13 @@ const videoSchema = videos.map((video, index) => ({
   .gallery-heading p { max-width: 740px; margin: 0 auto; color: var(--muted, #64748b); line-height: 1.7; }
   .video-gallery { width: min(100%, 1160px); margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
   .video-card { min-width: 0; overflow: hidden; border: 1px solid var(--b, #e2e8f0); border-radius: 16px; background: #fff; box-shadow: 0 8px 26px rgba(10, 31, 56, .08); }
-  .video-card video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #0a1f38; }
+  .video-cover { position: relative; display: block; width: 100%; padding: 0; border: 0; aspect-ratio: 16 / 9; overflow: hidden; background: #0a1f38; cursor: pointer; }
+  .video-cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+  .video-cover:hover img { transform: scale(1.035); }
+  .play-icon { position: absolute; top: 50%; left: 50%; display: grid; width: 58px; height: 58px; place-items: center; padding-left: 4px; transform: translate(-50%, -50%); border-radius: 50%; color: #0a1f38; background: #d9a526; box-shadow: 0 4px 18px rgba(0,0,0,.22); font-size: 1.2rem; }
+  .cover-label { position: absolute; right: 14px; bottom: 12px; padding: 6px 10px; border-radius: 999px; color: #fff; background: rgba(10,31,56,.82); font-size: .75rem; font-weight: 700; }
+  .video-player { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #0a1f38; }
+  .video-player[hidden] { display: none; }
   .video-card-copy { min-height: 92px; padding: 15px 17px 16px; }
   .video-card-copy h3 { margin: 0 0 6px; color: var(--n, #0a1f38); font-size: 1rem; line-height: 1.35; }
   .video-card-copy p { margin: 0; color: var(--muted, #64748b); font-size: .82rem; }
