@@ -35,7 +35,6 @@ const videoSchema = videos.map((video, index) => ({
         <button class="video-cover" type="button" aria-label={"Reproducir " + video.title}>
           <img src={video.poster} alt={video.title} width="1280" height="720" loading="lazy" decoding="async" />
           <span class="play-icon" aria-hidden="true">▶</span>
-          <span class="cover-label">Reproducir video</span>
         </button>
         <video class="video-player" controls playsinline preload="none" width="1280" height="720" aria-label={video.title} hidden>
           <source src={video.src} type="video/mp4" />
@@ -51,9 +50,9 @@ const videoSchema = videos.map((video, index) => ({
   <p class="gallery-note">Ubicación: Zona Pradera, Torre 2, oficina 1108, zona 10, Ciudad de Guatemala. Consulta disponibilidad y condiciones de uso por WhatsApp.</p>
 </section>
 <script>
-  document.querySelectorAll<HTMLElement>('.video-card').forEach((card) => {
-    const cover = card.querySelector<HTMLButtonElement>('.video-cover');
-    const player = card.querySelector<HTMLVideoElement>('.video-player');
+  document.querySelectorAll('.video-card').forEach((card) => {
+    const cover = card.querySelector('.video-cover');
+    const player = card.querySelector('.video-player');
     cover?.addEventListener('click', () => {
       if (!cover || !player) return;
       cover.hidden = true;
@@ -73,7 +72,6 @@ const videoSchema = videos.map((video, index) => ({
   .video-cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
   .video-cover:hover img { transform: scale(1.035); }
   .play-icon { position: absolute; top: 50%; left: 50%; display: grid; width: 58px; height: 58px; place-items: center; padding-left: 4px; transform: translate(-50%, -50%); border-radius: 50%; color: #0a1f38; background: #d9a526; box-shadow: 0 4px 18px rgba(0,0,0,.22); font-size: 1.2rem; }
-  .cover-label { position: absolute; right: 14px; bottom: 12px; padding: 6px 10px; border-radius: 999px; color: #fff; background: rgba(10,31,56,.82); font-size: .75rem; font-weight: 700; }
   .video-player { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #0a1f38; }
   .video-player[hidden] { display: none; }
   .video-card-copy { min-height: 92px; padding: 15px 17px 16px; }
