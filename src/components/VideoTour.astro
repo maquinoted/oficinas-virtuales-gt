@@ -1,36 +1,63 @@
 ---
 const siteUrl = 'https://www.oficinasvirtualesguatemala.com/';
 const businessId = siteUrl + '#business';
-const videoSchema = {
+const videos = [
+  { src: '/recorrido-oficinas-guatemala-01.mp4', poster: '/recorrido-oficina-01-poster.jpg', title: 'Recorrido por las oficinas virtuales de Guatemala: espacio de trabajo 1' },
+  { src: '/recorrido-oficinas-guatemala-02.mp4', poster: '/recorrido-oficina-02-poster.jpg', title: 'Recorrido por las oficinas virtuales de Guatemala: espacio de trabajo 2' },
+  { src: '/recorrido-oficinas-guatemala-03.mp4', poster: '/recorrido-oficina-03-poster.jpg', title: 'Recorrido por las oficinas virtuales de Guatemala: espacio de trabajo 3' },
+  { src: '/recorrido-oficinas-virtuales-guatemala.mp4', poster: '/recorrido-oficina-04-poster.jpg', title: 'Recorrido por las oficinas virtuales de Guatemala: recepción y espacios' },
+  { src: '/recorrido-oficinas-guatemala-05.mp4', poster: '/recorrido-oficina-05-poster.jpg', title: 'Recorrido por las oficinas virtuales de Guatemala: sala de reuniones' },
+  { src: '/recorrido-oficinas-guatemala-06.mp4', poster: '/recorrido-oficina-06-poster.jpg', title: 'Recorrido por las oficinas virtuales de Guatemala: coworking' },
+];
+const videoSchema = videos.map((video, index) => ({
   '@context': 'https://schema.org',
   '@type': 'VideoObject',
-  '@id': siteUrl + '#recorrido-video',
-  name: 'Recorrido por oficinas virtuales y salas de reuniones en Guatemala',
-  description: 'Recorrido en video por los espacios de oficinas virtuales en Zona Pradera, zona 10, Ciudad de Guatemala.',
-  thumbnailUrl: siteUrl + 'recorrido-oficinas-virtuales-guatemala-poster.jpg',
-  uploadDate: '2026-12-09',
-  duration: 'PT32S',
-  contentUrl: siteUrl + 'recorrido-oficinas-virtuales-guatemala.mp4',
-  embedUrl: siteUrl + '#recorrido',
+  '@id': siteUrl + '#recorrido-video-' + (index + 1),
+  name: video.title,
+  description: 'Video del recorrido por oficinas virtuales, espacios de trabajo y salas de reuniones de Oficinas Virtuales Guatemala en Zona Pradera, zona 10, Ciudad de Guatemala.',
+  thumbnailUrl: siteUrl + video.poster.slice(1),
+  uploadDate: '2026-12-10',
+  contentUrl: siteUrl + video.src.slice(1),
   inLanguage: 'es-GT',
-  publisher: { '@id': businessId }
-};
+  publisher: { '@id': businessId },
+}));
 ---
 <script type="application/ld+json" set:html={JSON.stringify(videoSchema)} />
 <section id="recorrido" class="tint section" aria-labelledby="recorrido-title">
-  <div class="walkthrough-layout">
-    <div class="walkthrough-copy">
-      <small>CONOCE NUESTRO ESPACIO</small>
-      <h2 id="recorrido-title">Recorrido por nuestras oficinas virtuales en Guatemala</h2>
-      <p>Conoce los espacios de atención y las salas de reuniones disponibles en Zona Pradera, zona 10, Ciudad de Guatemala. La disponibilidad y las horas de sala dependen del plan contratado.</p>
-      <a class="btn" href="https://wa.me/50223010800?text=Hola%2C%20quiero%20conocer%20los%20espacios%20y%20salas">Consultar disponibilidad →</a>
-    </div>
-    <figure class="walkthrough-figure">
-      <video class="walkthrough-video" controls playsinline preload="none" poster="/recorrido-oficinas-virtuales-guatemala-poster.jpg" aria-label="Recorrido en video por las oficinas y salas de reunión en Zona Pradera">
-        <source src="/recorrido-oficinas-virtuales-guatemala.mp4" type="video/mp4" />
-        Tu navegador no puede reproducir este video. <a href="/recorrido-oficinas-virtuales-guatemala.mp4">Abrir o descargar el recorrido en video</a>.
-      </video>
-      <figcaption>Espacios de oficina y salas de reuniones en Zona Pradera, zona 10.</figcaption>
-    </figure>
+  <div class="gallery-heading">
+    <small>CONOCE NUESTROS ESPACIOS</small>
+    <h2 id="recorrido-title">Galería de videos de nuestras oficinas virtuales en Guatemala</h2>
+    <p>Explora los recorridos por los espacios de trabajo, atención y reuniones en Zona Pradera, zona 10. Cada video muestra un ángulo distinto para que conozcas mejor las instalaciones.</p>
   </div>
+  <div class="video-gallery">
+    {videos.map((video, index) => (
+      <article class="video-card">
+        <video controls playsinline preload="none" poster={video.poster} width="1280" height="720" aria-label={video.title}>
+          <source src={video.src} type="video/mp4" />
+          Tu navegador no puede reproducir este video. <a href={video.src}>Abrir el video</a>.
+        </video>
+        <div class="video-card-copy">
+          <h3>{index === 3 ? 'Oficina y recepción' : index === 4 ? 'Sala de reuniones' : index === 5 ? 'Espacios de trabajo' : 'Recorrido por la oficina'}</h3>
+          <p>Oficinas Virtuales Guatemala <span>·</span> Video {String(index + 1).padStart(2, '0')}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+  <p class="gallery-note">Ubicación: Zona Pradera, Torre 2, oficina 1108, zona 10, Ciudad de Guatemala. Consulta disponibilidad y condiciones de uso por WhatsApp.</p>
 </section>
+<style>
+  .gallery-heading { max-width: 790px; margin: 0 auto 30px; text-align: center; }
+  .gallery-heading small { display: inline-block; margin-bottom: 10px; color: var(--t, #008b80); font-size: .75rem; font-weight: 800; letter-spacing: .14em; }
+  .gallery-heading h2 { margin: 0 auto 12px; }
+  .gallery-heading p { max-width: 740px; margin: 0 auto; color: var(--muted, #64748b); line-height: 1.7; }
+  .video-gallery { width: min(100%, 1160px); margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+  .video-card { min-width: 0; overflow: hidden; border: 1px solid var(--b, #e2e8f0); border-radius: 16px; background: #fff; box-shadow: 0 8px 26px rgba(10, 31, 56, .08); }
+  .video-card video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #0a1f38; }
+  .video-card-copy { min-height: 92px; padding: 15px 17px 16px; }
+  .video-card-copy h3 { margin: 0 0 6px; color: var(--n, #0a1f38); font-size: 1rem; line-height: 1.35; }
+  .video-card-copy p { margin: 0; color: var(--muted, #64748b); font-size: .82rem; }
+  .video-card-copy span { color: var(--gold, #d9a526); padding: 0 3px; }
+  .gallery-note { width: min(100%, 1160px); margin: 20px auto 0; color: var(--muted, #64748b); font-size: .9rem; text-align: center; }
+  @media (max-width: 900px) { .video-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } }
+  @media (max-width: 600px) { .video-gallery { grid-template-columns: minmax(0, 1fr); gap: 16px; } .video-card-copy { min-height: 0; } }
+</style>
