@@ -27,8 +27,8 @@ const articles={
 {h:'Cómo decidir',list:['Enumera los servicios que realmente usarás.','Calcula el pago inicial y el costo total del plazo.','Verifica que el contrato detalle la dirección y cada servicio.','Compara coworking u oficina física si necesitas espacio diario.']}
 ],faqs:[['¿Conviene a un emprendimiento?','Puede serlo si necesita servicios como dirección, correspondencia o reuniones ocasionales. Evalúa contrato, costo total y necesidades reales.'],['¿Sustituye una oficina diaria?','No necesariamente. Confirma si el plan incluye espacio de trabajo diario; si lo necesitas, compara coworking u oficina física.'],['¿Puedo usarla para registrar mi empresa?','Consulta los requisitos vigentes con la institución correspondiente o con tu asesor antes de usar una dirección en un trámite.']]}
 };
-export function getStaticPaths(){return Object.entries(articles).map(([slug,article])=>({params:{slug},props:{article}}));}
-const {article}=Astro.props;const pageUrl=base+Astro.params.slug;
+export function getStaticPaths(){return ['precios-oficina-virtual-guatemala','como-elegir-oficina-virtual-guatemala','oficina-virtual-emprendedores-remotos-guatemala'].map(slug=>({params:{slug}}));}
+const article=articles[Astro.params.slug];const pageUrl=base+Astro.params.slug;
 const schema={'@context':'https://schema.org','@graph':[
 {'@type':'WebPage','@id':pageUrl+'#webpage',url:pageUrl,name:article.title,description:article.description,inLanguage:'es-GT',isPartOf:{'@id':base+'#website'},mainEntity:{'@id':pageUrl+'#article'},breadcrumb:{'@id':pageUrl+'#breadcrumb'}},
 {'@type':'Article','@id':pageUrl+'#article',headline:article.h1,description:article.description,inLanguage:'es-GT',mainEntityOfPage:{'@id':pageUrl+'#webpage'},datePublished:'2026-12-10',dateModified:'2026-12-10',publisher:{'@id':base+'#business'},author:{'@type':'Organization',name:'Oficinas Virtuales Guatemala'},articleSection:'Oficinas virtuales en Guatemala'},
